@@ -4,7 +4,6 @@ import numpy as np
 
 # Load models
 lr_model = joblib.load('linear_regression_model.pkl')
-rf_model = joblib.load('random_forest_model.pkl')
 xgb_model = joblib.load('xgboost_model.pkl')
 
 # App title
@@ -13,7 +12,7 @@ st.title("Retail Store Sales Prediction")
 # Select ML model
 model_choice = st.selectbox(
     "Select Prediction Model",
-    ["Linear Regression", "Random Forest", "XGBoost"]
+    ["Linear Regression", "XGBoost"]
 )
 
 # User inputs
@@ -92,9 +91,6 @@ if st.button("Predict Sales"):
     if model_choice == "Linear Regression":
         prediction = lr_model.predict(input_data)
 
-    elif model_choice == "Random Forest":
-        prediction = rf_model.predict(input_data)
-
     else:
         prediction = xgb_model.predict(input_data)
 
@@ -102,3 +98,4 @@ if st.button("Predict Sales"):
     st.success(
         f"Predicted Sales: ₹{prediction[0]:.2f}"
     )
+    
